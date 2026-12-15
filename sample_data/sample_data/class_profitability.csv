@@ -1,0 +1,9 @@
+Class_ID	Day_Time	Studio_Niche	Class_Format	Instructor	Capacity	Avg_Booked	Fill_Rate_Pct	Class_Revenue	Instructor_Pay	Net_Class_Profit	Status
+C-01	Mon 07:30 AM	Pilates	Morning Reformer Flow	Elena R.	14	14	100%	$280.00	$85.00	$195.00	High Profit
+C-02	Mon 11:30 AM	Pilates	Core & Restore	Marcus T.	14	3	21%	$54.00	$85.00	-$31.00	Payroll Drain
+C-03	Tue 06:00 PM	Boxing	Evening Heavy Bag	Coach Andre	20	19	95%	$342.00	$95.00	$247.00	High Profit
+C-04	Tue 01:00 PM	Boxing	Midday Bag & Core	Coach Sam	20	3	15%	$54.00	$85.00	-$31.00	Payroll Drain
+C-05	Wed 05:30 PM	Cycling	Rhythm Ride 45	Chloe W.	24	23	96%	$414.00	$90.00	$324.00	High Profit
+C-06	Thu 12:30 PM	HIIT & Strength	Lunchtime Express HIIT	Coach Sam	18	3	17%	$54.00	$85.00	-$31.00	Payroll Drain
+C-07	Fri 09:30 AM	Pilates	Cardio Jumpboard	Elena R.	14	12	86%	$240.00	$85.00	$155.00	High Profit
+C-08	Sat 10:00 AM	Boxing	Weekend Fight Club	Coach Andre	20	20	100%	$360.00	$95.00	$265.00	High Profit
