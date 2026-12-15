@@ -1,0 +1,16 @@
+Member_ID	Member_Name	Studio_Niche	Plan_Type	Monthly_Rate	Visits_Prior_30d	Visits_Last_30d	Drop_Off_Pct	Days_Since_Last_Visit	Churn_Risk	Favorite_Class	Suggested_WinBack_Text
+FP-101	Sarah Jenkins	Pilates	Unlimited Reformer	$210.00	12	4	67%	16	High Risk	Morning Reformer Flow	Hey Sarah! We missed you at Morning Reformer this week—want me to save your favorite spot for Thursday at 8am?
+FP-102	Marcus Vance	Boxing	Unlimited Heavy Bag	$185.00	11	3	73%	19	High Risk	Evening Fight Conditioning	Hey Marcus! Haven't seen you on the bags lately—want me to hold a spot for you in Thursday's 6pm session?
+FP-103	Lauren Chen	Pilates	8x Monthly Pack	$165.00	8	2	75%	21	High Risk	Core & Restore	Hey Lauren! You still have 6 classes left on your monthly pack—want me to book you into Core & Restore tomorrow?
+FP-104	Jessica Patel	Cycling	Unlimited Ride	$175.00	14	12	14%	3	Healthy	Rhythm Ride 45	Keep crushing it Jessica! You're 2 rides away from your 50-class milestone!
+FP-105	Amanda Brooks	Pilates	Unlimited Reformer	$210.00	11	4	64%	15	High Risk	Morning Reformer Flow	Hey Amanda! Missed your energy in Morning Reformer this week—should I hold a reformer for you Friday morning?
+FP-106	Devon Carter	Boxing	8x Monthly Pack	$150.00	8	7	13%	4	Healthy	Technical Sparring & Mitt	Awesome consistency Devon! See you on the mats this week.
+FP-107	Brittany Diaz	HIIT & Strength	Unlimited Turf & Lift	$195.00	9	3	67%	18	High Risk	Metcon Burn	Hi Brittany! Life gets busy—if evenings are tough right now, want to try a Saturday morning session on us?
+FP-108	Olivia Bennett	Pilates	Unlimited Reformer	$210.00	12	7	42%	11	Medium Risk	Power Pilates	Hey Olivia! Just checking in—we'd love to see you back in Power Pilates this week!
+FP-109	Hannah Kim	Cycling	8x Monthly Pack	$145.00	7	2	71%	22	High Risk	Endurance Climb	Hi Hannah! Your monthly ride credits reset soon—let me know which morning slot works best for you this week!
+FP-110	Chloe Sullivan	Pilates	Unlimited Reformer	$210.00	15	14	7%	2	Healthy	Sculpt & Burn	You're on fire Chloe! Almost at 100 classes.
+FP-111	Danielle Ross	HIIT & Strength	Unlimited Turf & Lift	$195.00	10	5	50%	14	High Risk	Strength & Kettlebell	Hey Danielle! Haven't seen you in two weeks—everything okay? Would love to save a spot for you Wednesday.
+FP-112	Sophia Nguyen	Cycling	8x Monthly Pack	$145.00	8	4	50%	13	Medium Risk	Rhythm Ride 45	Hi Sophia! Halfway through the month—want me to lock in your bikes for next week?
+FP-113	Natalie Foster	Boxing	Unlimited Heavy Bag	$185.00	12	2	83%	24	High Risk	Lunchtime Express Bag	Hey Natalie! We really miss having you in class—come take a Saturday fundamentals session to ease back in!
+FP-114	Emily Carter	Pilates	Unlimited Reformer	$210.00	11	10	9%	3	Healthy	Morning Reformer Flow	Great seeing you this morning Emily!
+FP-115	Kayla Mitchell	HIIT & Strength	8x Monthly Pack	$160.00	8	2	75%	20	High Risk	Evening Sweat	Hi Kayla! Don't let your remaining class credits go unused—let's get you booked into Thursday's class!
