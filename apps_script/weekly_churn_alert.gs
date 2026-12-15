@@ -10,14 +10,14 @@ function runFitnessPulseWeeklyAudit() {
   let monthlyRevenueAtRisk = 0;
 
   for (let i = 1; i < churnData.length; i++) {
-    const [, name, , plan, rate, priorVisits, lastVisits, , daysInactive, , , smsDraft] = churnData[i];
+    const [, name, , plan, rate, priorVisits, lastVisits, , daysInactive, , favClass, smsDraft] = churnData[i];
     const dropOffPct = priorVisits > 0 ? Math.round(((priorVisits - lastVisits) / priorVisits) * 100) : 0;
 
     let riskLabel = 'Healthy';
     if (dropOffPct >= 50 || daysInactive >= 14) {
       riskLabel = 'High Risk';
       monthlyRevenueAtRisk += Number(rate) || 0;
-      highRiskMembers.push({ name, plan, rate, daysInactive, smsDraft });
+      highRiskMembers.push({ name, plan, rate, daysInactive, favClass, smsDraft });
     } else if (dropOffPct >= 30 || daysInactive >= 10) {
       riskLabel = 'Medium Risk';
     }
@@ -43,28 +43,61 @@ function runFitnessPulseWeeklyAudit() {
 
     if (netProfit < 0) {
       weeklyPayrollLoss += Math.abs(netProfit);
-      drainClasses.push(`${dayTime} (${format})`);
+      drainClasses.push(`${dayTime} (${format}, ${Math.round(fillRate * 100)}% full, $${netProfit}/wk)`);
     }
   }
 
-  // 3. Populate Executive Briefing Row for Looker Studio
+  // 3. Call Google AI Studio (Gemini 3.8 Flash) With Anonymized Metrics
   const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  const topNames = highRiskMembers.slice(0, 3).map(m => `${m.name} ($${m.rate}/mo)`).join(', ');
-  const summaryText = `EXECUTIVE BRIEFING (${today}): ${highRiskMembers.length} recurring members ($${monthlyRevenueAtRisk}/mo) show ≥50% attendance drop-offs—priority front-desk texts: ${topNames}. Meanwhile, ${drainClasses.length} midday classes (${drainClasses.join('; ')}) are operating below breakeven, draining $${weeklyPayrollLoss}/week ($${weeklyPayrollLoss * 4}/mo) in fixed instructor payroll. Consolidating 2 midday slots saves ~$${weeklyPayrollLoss * 4}/mo immediately.`;
+  const aiSummary = generateGeminiOwnerBriefing(monthlyRevenueAtRisk, highRiskMembers.length, weeklyPayrollLoss, drainClasses);
 
   briefingSheet.getRange('A2:E2').setValues([[
     today,
     monthlyRevenueAtRisk,
     highRiskMembers.length,
     weeklyPayrollLoss,
-    summaryText
+    aiSummary
   ]]);
 
-  // 4. Send Monday-Morning Email Alert
-  const recipient = Session.getActiveUser().getEmail();
+  // 4. Send Monday-Morning Email Alert With Front-Desk SMS List
+  let emailBody = `${aiSummary}\n\n---\nFRONT-DESK COPY-PASTE WIN-BACK TEXTS TODAY:\n`;
+  highRiskMembers.slice(0, 5).forEach(m => {
+    emailBody += `\n• ${m.name} (${m.plan} - $${m.rate}/mo | ${m.daysInactive}d inactive):\n  "${m.smsDraft}"\n`;
+  });
+
   MailApp.sendEmail(
-    recipient,
-    `Fitness Pulse Alert: $${monthlyRevenueAtRisk}/mo at Risk (${highRiskMembers.length} Members)`,
-    summaryText
+    Session.getActiveUser().getEmail(),
+    `Fitness Pulse AI Alert: $${monthlyRevenueAtRisk}/mo at Risk (${highRiskMembers.length} Members)`,
+    emailBody
   );
+}
+
+function generateGeminiOwnerBriefing(revAtRisk, riskCount, weeklyLoss, drainClasses) {
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) {
+    return `EXECUTIVE BRIEFING: $${revAtRisk}/mo at risk across ${riskCount} members, and $${weeklyLoss}/wk lost on ${drainClasses.length} underfilled midday classes.`;
+  }
+
+  const prompt = `You are a practical boutique fitness retention advisor. Write a crisp 3-bullet Monday morning executive summary (under 110 words, zero jargon) for a studio owner based ONLY on these anonymized metrics:
+- Monthly Recurring Revenue at Risk: $${revAtRisk} (${riskCount} members with >=50% visit drop or 14+ days inactive)
+- Unprofitable Classes This Week: ${drainClasses.join('; ')} (Total payroll drain: $${weeklyLoss}/week or $${weeklyLoss * 4}/month)
+- Channel Insight: Direct members retain at 84% ($1,134 6-mo LTV) vs ClassPass at 22% ($186 6-mo LTV).
+Give 1 concrete action for the front desk today and 1 concrete schedule fix.`;
+
+  const url = `https://googleapis.com{apiKey}`;
+  const payload = { contents: [{ parts: [{ text: prompt }] }] };
+  const options = {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  };
+
+  try {
+    const response = UrlFetchApp.fetch(url, options);
+    const json = JSON.parse(response.getContentText());
+    return json.candidates[0].content.parts[0].text.trim();
+  } catch (e) {
+    return `EXECUTIVE BRIEFING: $${revAtRisk}/mo at risk across ${riskCount} members; $${weeklyLoss}/wk payroll drain across ${drainClasses.length} midday classes.`;
+  }
 }
